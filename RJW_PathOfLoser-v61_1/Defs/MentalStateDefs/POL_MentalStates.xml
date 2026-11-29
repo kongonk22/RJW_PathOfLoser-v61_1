@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <MentalStateDef>
+    <defName>POL_MasturbationAddiction</defName>
+    <label>자위 중독</label>
+    <description>통제력을 잃고 제자리에서 자위만 반복합니다.</description>
+    <stateClass>AnomalyRescueEvents.MentalState_POLMasturbationAddiction</stateClass>
+    <workerClass>MentalStateWorker</workerClass>
+    <category>Misc</category>
+    <recoverFromSleep>false</recoverFromSleep>
+    <blockNormalThoughts>true</blockNormalThoughts>
+    <blockRandomInteraction>true</blockRandomInteraction>
+    <nameColor>(0.95, 0.55, 0.75)</nameColor>
+    <beginLetterLabel>자위 중독</beginLetterLabel>
+    <beginLetter>{0}이(가) 자위 중독에 빠졌습니다.</beginLetter>
+    <beginLetterDef>NeutralEvent</beginLetterDef>
+    <recoveryMessage>{0}의 자위 중독이 가라앉았습니다.</recoveryMessage>
+    <baseInspectLine>정신 상태: 자위 중독</baseInspectLine>
+  </MentalStateDef>
+</Defs>

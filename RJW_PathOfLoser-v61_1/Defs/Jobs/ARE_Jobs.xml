@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>ARE_CapturePawn</defName>
+    <driverClass>AnomalyRescueEvents.JobDriver_ARECapturePawn</driverClass>
+    <reportString>capturing TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>false</playerInterruptible>
+    <!-- Keep kidnapping even when the capturer is shot or melee-hit. -->
+    <checkOverrideOnDamage>Never</checkOverrideOnDamage>
+    <alwaysShowWeapon>false</alwaysShowWeapon>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+  <JobDef>
+    <defName>ARE_GuestStay</defName>
+    <driverClass>AnomalyRescueEvents.JobDriver_AREGuestStay</driverClass>
+    <reportString>visiting the colony.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>false</playerInterruptible>
+    <checkOverrideOnDamage>Never</checkOverrideOnDamage>
+    <alwaysShowWeapon>false</alwaysShowWeapon>
+  </JobDef>
+  <JobDef>
+    <defName>POL_CarryReturn</defName>
+    <driverClass>AnomalyRescueEvents.JobDriver_POLCarryReturn</driverClass>
+    <reportString>carrying TargetA back to the colony.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>false</playerInterruptible>
+    <checkOverrideOnDamage>Never</checkOverrideOnDamage>
+    <alwaysShowWeapon>false</alwaysShowWeapon>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+  <JobDef>
+    <defName>POL_Masturbate</defName>
+    <driverClass>AnomalyRescueEvents.JobDriver_POLMasturbate</driverClass>
+    <reportString>masturbating.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>false</playerInterruptible>
+    <checkOverrideOnDamage>Never</checkOverrideOnDamage>
+    <alwaysShowWeapon>false</alwaysShowWeapon>
+  </JobDef>
+</Defs>
+

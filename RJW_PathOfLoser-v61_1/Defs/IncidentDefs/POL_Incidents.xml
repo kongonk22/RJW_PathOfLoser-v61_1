@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Random event pool: stealth humanoid abduction -->
+  <IncidentDef>
+    <defName>POL_HumanoidRaid</defName>
+    <label>은밀한 발걸음</label>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>AnomalyRescueEvents.IncidentWorker_HumanoidAbduction</workerClass>
+    <category>ThreatSmall</category>
+    <baseChance>0.25</baseChance>
+    <minRefireDays>12</minRefireDays>
+    <pointsScaleable>true</pointsScaleable>
+    <requireColonistsPresent>true</requireColonistsPresent>
+  </IncidentDef>
+
+  <!-- Random event pool: insect abduction -->
+  <IncidentDef>
+    <defName>POL_InsectIncursion</defName>
+    <label>곤충의 속삭임</label>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>AnomalyRescueEvents.IncidentWorker_InsectAbduction</workerClass>
+    <category>ThreatSmall</category>
+    <baseChance>0.22</baseChance>
+    <minRefireDays>14</minRefireDays>
+    <pointsScaleable>true</pointsScaleable>
+    <requireColonistsPresent>true</requireColonistsPresent>
+  </IncidentDef>
+
+  <!-- Random event: sweet sticky buzz lure → NurseryFly raid choice or abduction (soft dep on NurseryFly) -->
+  <IncidentDef>
+    <defName>POL_NurseryFlyLure</defName>
+    <label>달콤한 냄새</label>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>AnomalyRescueEvents.IncidentWorker_NurseryFlyLure</workerClass>
+    <category>ThreatSmall</category>
+    <baseChance>0.18</baseChance>
+    <minRefireDays>16</minRefireDays>
+    <pointsScaleable>false</pointsScaleable>
+    <requireColonistsPresent>true</requireColonistsPresent>
+  </IncidentDef>
+
+  <!-- Only triggered from raid choice / debug — not random -->
+  <IncidentDef>
+    <defName>POL_UnwelcomeGuests</defName>
+    <label>반갑지 않은 손님</label>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>AnomalyRescueEvents.IncidentWorker_UnwelcomeGuests</workerClass>
+    <category>FactionArrival</category>
+    <baseChance>0</baseChance>
+    <pointsScaleable>true</pointsScaleable>
+    <requireColonistsPresent>true</requireColonistsPresent>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>POL_guestheavybottom</defName><label>수상한 상단원 초대 (개발자 호출)</label>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>AnomalyRescueEvents.IncidentWorker_POLGuestHeavyBottom</workerClass>
+    <category>Misc</category><baseChance>0</baseChance><pointsScaleable>false</pointsScaleable>
+    <requireColonistsPresent>true</requireColonistsPresent>
+  </IncidentDef>
+
+  <!-- Caravan demand: human bandits (debug + random) -->
+  <IncidentDef>
+    <defName>POL_caravanHdemand</defName>
+    <label>수상한 강도들의 요구</label>
+    <targetTags>
+      <li>Caravan</li>
+    </targetTags>
+    <workerClass>AnomalyRescueEvents.IncidentWorker_POLCaravanHumanDemand</workerClass>
+    <category>ThreatBig</category>
+    <baseChance>0.12</baseChance>
+    <minRefireDays>10</minRefireDays>
+    <pointsScaleable>false</pointsScaleable>
+  </IncidentDef>
+
+  <!-- Caravan demand: animals (special-taste option required) -->
+  <IncidentDef>
+    <defName>POL_caravanAdemand</defName>
+    <label>홀린 짐승들의 요구</label>
+    <targetTags>
+      <li>Caravan</li>
+    </targetTags>
+    <workerClass>AnomalyRescueEvents.IncidentWorker_POLCaravanAnimalDemand</workerClass>
+    <category>ThreatBig</category>
+    <baseChance>0.10</baseChance>
+    <minRefireDays>12</minRefireDays>
+    <pointsScaleable>false</pointsScaleable>
+  </IncidentDef>
+</Defs>
+

@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+<MapGeneratorDef>
+    <defName>ARE_EventLabyrinth</defName>
+    <label>rescue event room</label>
+    <genSteps>
+      <li>ElevationFertility</li>
+      <li>Terrain</li>
+    </genSteps>
+    <pocketMapProperties>
+      <biome>TemperateForest</biome>
+      <temperature>21</temperature>
+    </pocketMapProperties>
+  </MapGeneratorDef>
+
+  <HediffDef>
+    <defName>ARE_PassiveGuest</defName>
+    <label>non-aggressive guest</label>
+    <description>This visitor will not treat the colony as a target while welcomed.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>ARE_Invisibility</defName>
+    <label>anomaly concealment</label>
+    <description>A brief anomaly distortion conceals the intruder until a nearby colonist detects it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Invisibility">
+        <visibleToPlayer>false</visibleToPlayer>
+        <fadeDurationTicks>60</fadeDurationTicks>
+        <recoverFromDisruptedTicks>90</recoverFromDisruptedTicks>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath" />
+    </comps>
+  </HediffDef>
+
+
+
+  <HediffDef ParentName="DiseaseBase">
+    <defName>ARE_CarryStrength</defName>
+    <label>anomaly-enhanced strength</label>
+    <description>A brief effect lets the infiltrator carry an incapacitated person.</description>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>10000</disappearsAfterTicks>
+        <showRemainingTime>false</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <CarryingCapacity>250</CarryingCapacity>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="DiseaseBase">
+    <defName>ARE_InsectBurstSpeed</defName>
+    <label>insect burst speed</label>
+    <description>A short burst of speed used when the insects emerge (500% move speed for 7 seconds).</description>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>420</disappearsAfterTicks>
+        <showRemainingTime>false</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <MoveSpeed>5</MoveSpeed>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>POL_TrapIgnore</defName>
+    <label>ignores traps</label>
+    <description>This pawn does not trigger traps.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+  </HediffDef>
+  <HediffDef>
+    <defName>POL_HeavyBottomGuest</defName>
+    <label>caravan guest</label>
+    <description>A special caravan visitor who can be spoken to.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+  </HediffDef>
+  <HediffDef>
+    <defName>POL_NobleShuttleTarget</defName>
+    <label>invitation shuttle passenger</label>
+    <description>This pawn is the only colonist authorized for the invitation shuttle.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+  </HediffDef>
+
+  <HediffDef ParentName="DiseaseBase">
+    <defName>POL_CaravanFrozen</defName>
+    <label>forced stillness</label>
+    <description>Cannot move or fight for the duration of the caravan demand event.</description>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>7500</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>frozen</label>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <setMax>0.01</setMax>
+          </li>
+          <li>
+            <capacity>Manipulation</capacity>
+            <setMax>0.01</setMax>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- -99% move speed for noble-room males while masturbating in place -->
+  <HediffDef>
+    <defName>POL_Rooted</defName>
+    <label>rooted stance</label>
+    <description>Almost unable to walk; stays in place.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>2500</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>rooted</label>
+        <statFactors>
+          <MoveSpeed>0.01</MoveSpeed>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>
